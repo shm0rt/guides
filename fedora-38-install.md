@@ -7,7 +7,7 @@ Boot from the USB stick with the live ISO.
 Select the system language, keyboard layout, and time zone.
 When selecting the storage on which the system should be installed, choose the hard drive and check the option below:
 
-![Pasted image 20230628094356](https://github.com/shm0rt/fedora-38-install/assets/126892002/dee10fb9-03ca-414f-a30b-ed4947bf93c3)
+![Pasted image 20230628094356](./images/start.png)
 
 After following these steps, you will be redirected to the next page. Here, you can choose whether you want to encrypt the hard drive and which file system you want to use. Since I want to use [*Timeshift*](https://github.com/linuxmint/timeshift), I recommend using the btrfs file system as it provides faster restoration.
 
@@ -16,7 +16,7 @@ After following these steps, you will be redirected to the next page. Here, you 
 > - The keyboard layout will remain as American during password entry.
 > - You will need to enter the password every time you start the system.
 
-![Pasted image 20230628100419](https://github.com/shm0rt/fedora-38-install/assets/126892002/ab56518f-92b4-4116-b682-1301b5a1f3d1)
+![Pasted image 20230628100419](./images/partitioning.png)
 
 Click on the highlighted text as shown in the image to perform automatic partitioning. In order for Timeshift to read the file system correctly, two folders should be renamed:
 
@@ -29,7 +29,7 @@ To rename the folder, follow these steps:
 3. Click on the "Apply Settings" button.
 
 After you have completed everything, it should look similar to this:
-![Screenshot from 2023-06-28 10-51-59](https://github.com/shm0rt/fedora-38-install/assets/126892002/f3339497-db48-4d90-ba04-989c29e30b0e)
+![Screenshot from 2023-06-28 10-51-59](./images/partitioning2.png)
 
 ---
 # After the Installation
@@ -56,7 +56,7 @@ To speed up the system, edit the dnf.conf file. The following changes have been 
 The _defaultyes_ option allows you to confirm input with Yes by pressing the ENTER key. For example, instead of typing ```sudo apt-get update -y```, you can simply enter ```sudo apt-get update``` and confirm it by pressing the ENTER key.
 
 Ändern Sie den File wie folgend:
-- Öffnen Sie den Terminal und geben Sie dies hinein: `sudo nano /etc/dnf/dnf.conf` 
+- Öffnen Sie den Terminal und geben Sie dies hinein: `sudo nano /etc/dnf/dnf.conf`
 - Kopieren Sie den Text und ersetzen Sie ihn durch den folgenden Text:
 To make the changes, follow these steps:
 
@@ -64,14 +64,14 @@ Open the terminal and enter the command: `sudo nano /etc/dnf/dnf.conf`
 Copy the text below and replace the existing text in the file:
 
 ```bash
-[main] 
-gpgcheck=1 
-installonly_limit=3 
-clean_requirements_on_remove=True 
-best=False 
-skip_if_unavailable=True 
-fastestmirror=1 
-max_parallel_downloads=10 
+[main]
+gpgcheck=1
+installonly_limit=3
+clean_requirements_on_remove=True
+best=False
+skip_if_unavailable=True
+fastestmirror=1
+max_parallel_downloads=10
 deltarpm=true
 defaultyes=True
 ```
@@ -137,7 +137,7 @@ sudo dnf groupupdate core
 Executing this command will update the AppStream metadata for your system, ensuring that you have the most up-to-date information about available applications.
 
 ---
-## Update 
+## Update
 To _update_ your system, use the following command:
 ```sudo dnf update -y```
 
@@ -248,6 +248,3 @@ By following these instructions, you can install the Oxygen-Cursors and Papirus 
 ## Additional:
 - [Install-Script](/fedora_install.sh)
 The link above provides an install script for Fedora. You can use it to automate the installation of various packages and configurations. Please note that the script is provided as-is and should be reviewed before execution to ensure it meets your requirements and aligns with your system setup.
-
-
-
